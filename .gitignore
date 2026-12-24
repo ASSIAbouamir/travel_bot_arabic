@@ -13,3 +13,7 @@ __pycache__/
 # Environnements Python
 venv/
 env/
+
+.venv/
+.pytest_cache/
+results/

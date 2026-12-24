@@ -173,6 +173,31 @@ class ValidateFlightForm(FormValidationAction):
         dispatcher.utter_message(text="من فضلك أدخل وجهة صحيحة")
         return {"ville_destination": None}
 
+    def validate_date_depart(self, slot_value: Any, dispatcher: CollectingDispatcher,
+                             tracker: Tracker, domain: DomainDict) -> Dict[Text, Any]:
+        return self._keep_other_date(tracker, "date_depart", slot_value, asked="date_retour")
+
+    def validate_date_retour(self, slot_value: Any, dispatcher: CollectingDispatcher,
+                             tracker: Tracker, domain: DomainDict) -> Dict[Text, Any]:
+        return self._keep_other_date(tracker, "date_retour", slot_value, asked="date_depart")
+
+    @staticmethod
+    def _keep_other_date(tracker: Tracker, slot: Text, value: Any, asked: Text) -> Dict[Text, Any]:
+        """Une date donnée seule peut être étiquetée comme l'autre date.
+
+        Si le bot vient de demander `asked`, la réponse ne doit pas changer `slot` :
+        on remet la valeur qu'il avait avant ce message.
+        """
+        if tracker.get_slot("requested_slot") != asked:
+            return {slot: value}
+        previous = last_user_value = None
+        for event in tracker.events:
+            if event.get("event") == "user":
+                last_user_value = previous
+            elif event.get("event") == "slot" and event.get("name") == slot:
+                previous = event.get("value")
+        return {slot: last_user_value}
+
 # === Validation du formulaire d'hôtel ===
 class ValidateHotelForm(FormValidationAction):
     def name(self) -> Text:
