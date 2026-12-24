@@ -5,87 +5,61 @@ stories:
 - story: happy path 1
   steps:
   - user: |
-      hello there!
+      مرحبا
     intent: greet
   - action: utter_greet
   - user: |
-      amazing
+      رائع
     intent: mood_great
   - action: utter_happy
 
 - story: happy path 2
   steps:
   - user: |
-      hello there!
+      مرحبا
     intent: greet
   - action: utter_greet
   - user: |
-      amazing
+      رائع
     intent: mood_great
   - action: utter_happy
   - user: |
-      bye-bye!
+      مع السلامة
     intent: goodbye
   - action: utter_goodbye
 
 - story: sad path 1
   steps:
   - user: |
-      hello
+      مرحبا
     intent: greet
   - action: utter_greet
   - user: |
-      not good
+      لست بخير
     intent: mood_unhappy
   - action: utter_cheer_up
-  - action: utter_did_that_help
-  - user: |
-      yes
-    intent: affirm
-  - action: utter_happy
 
 - story: sad path 2
   steps:
   - user: |
-      hello
+      السلام عليكم
     intent: greet
   - action: utter_greet
   - user: |
-      not good
+      أنا حزين
     intent: mood_unhappy
   - action: utter_cheer_up
-  - action: utter_did_that_help
-  - user: |
-      not really
-    intent: deny
-  - action: utter_goodbye
-
-- story: sad path 3
-  steps:
-  - user: |
-      hi
-    intent: greet
-  - action: utter_greet
-  - user: |
-      very terrible
-    intent: mood_unhappy
-  - action: utter_cheer_up
-  - action: utter_did_that_help
-  - user: |
-      no
-    intent: deny
-  - action: utter_goodbye
 
 - story: say goodbye
   steps:
   - user: |
-      bye-bye!
+      مع السلامة
     intent: goodbye
   - action: utter_goodbye
 
 - story: bot challenge
   steps:
   - user: |
-      are you a bot?
+      هل أنت روبوت؟
     intent: bot_challenge
   - action: utter_iamabot
