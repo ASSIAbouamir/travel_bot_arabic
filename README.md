@@ -60,3 +60,7 @@ python -m pytest tests/test_actions.py
 
 - "Change option" replies with a fixed message. It does not search again.
 - Dates are kept as text and are not checked.
+
+## License
+
+[MIT](LICENSE)

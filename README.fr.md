@@ -91,3 +91,7 @@ python -m pytest tests/test_actions.py
 
 - « Changer d'option » répond par un message fixe, sans nouvelle recherche.
 - Les dates restent du texte et ne sont pas vérifiées.
+
+## Licence
+
+[MIT](LICENSE)
